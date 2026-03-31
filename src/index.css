@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-canvas text-ink transition-colors duration-300 dark:bg-night dark:text-white;
+    background-attachment: fixed;
+  }
+
+  * {
+    @apply border-slate-200 dark:border-white/10;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    @apply outline-none;
+  }
+
+  ::selection {
+    background: rgba(124, 92, 255, 0.24);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.03em;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.7),transparent_24%),linear-gradient(180deg,#f6f3ee_0%,#f8f5ef_28%,#ebe5dc_100%)] dark:bg-[radial-gradient(circle_at_top,rgba(124,92,255,0.16),transparent_22%),linear-gradient(180deg,#090b11_0%,#0d1220_100%)];
+  }
+
+  .content-shell {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .glass-panel {
+    @apply rounded-[30px] border border-white/60 bg-white/70 shadow-panel backdrop-blur-2xl dark:border-white/10 dark:bg-white/5;
+  }
+
+  .button-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-accent px-5 py-3 text-sm font-semibold text-white shadow-glow transition duration-300 hover:-translate-y-0.5 hover:bg-accentDeep active:scale-[0.98];
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center rounded-full border border-white/60 bg-white/80 px-5 py-3 text-sm font-semibold text-slate-800 transition duration-300 hover:-translate-y-0.5 hover:border-slate-950 hover:text-slate-950 active:scale-[0.98] dark:border-white/10 dark:bg-white/5 dark:text-white dark:hover:border-white/25 dark:hover:text-white;
+  }
+
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.36em] text-slate-500 dark:text-slate-400;
+  }
+
+  .surface-border {
+    @apply border border-white/60 bg-white/70 dark:border-white/10 dark:bg-white/5;
+  }
+
+  .hero-orb {
+    @apply absolute rounded-full blur-3xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .noise-bg {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+    background-size: 12px 12px;
+  }
+}
